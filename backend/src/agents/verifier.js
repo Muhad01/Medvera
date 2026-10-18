@@ -3,6 +3,7 @@
 import { findQuote } from "../utils/text.js";
 import { ICD10 } from "../data/codes.js";
 import { callJSON, llmEnabled, provider } from "../llm.js";
+import { patientNameOnDocument } from "./reader.js";
 
 const CLINICAL_CLAIM = /\b(\d+\s*(weeks?|months?|mg)|therapy|physical|pain|x-ray|radiograph|positive|tenderness|effusion|reflex|strength|weakness|failed|relief|locking|catching|radiat|NSAID|ibuprofen|naproxen|meloxicam|acetaminophen)\b/i;
 
@@ -60,9 +61,10 @@ export function programmaticChecks({ packet, documents, results, coding, patient
   const identityProblems = [];
   if (!letter.includes(patient.name)) identityProblems.push("Patient name missing from letter.");
   if (!letter.includes(coding.memberId)) identityProblems.push("Member ID missing from letter.");
+  const normName = (n) => n.toLowerCase().replace(/\s+/g, " ").trim();
   for (const d of documents) {
-    const m = d.text.match(/Patient:\s*([A-Za-z]+ [A-Za-z]+)/);
-    if (m && m[1] !== patient.name) identityProblems.push(`Document "${d.title}" names a different patient (${m[1]}).`);
+    const onDoc = patientNameOnDocument(d.text);
+    if (onDoc && normName(onDoc) !== normName(patient.name)) identityProblems.push(`Document "${d.title}" names a different patient (${onDoc}).`);
   }
   identityProblems.forEach((m) => issues.push({ type: "IDENTITY_MISMATCH", severity: "high", fixable: false, message: m }));
   checks.push({ id: "identity", label: "Patient identity matches across documents", pass: identityProblems.length === 0, detail: patient.name });
