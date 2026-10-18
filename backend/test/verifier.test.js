@@ -42,3 +42,10 @@ test("a code outside the procedure family is a coding problem", () => {
   const out = programmaticChecks(ctx);
   assert.equal(out.checks.find((c) => c.id === "codes").pass, false);
 });
+
+test("uncited claims are found in a letter without section headings", () => {
+  const letter = "**Patient:** Maria Lopez | Member ID M-1\n**Diagnoses:** M25.561 Pain in right knee\nPatient failed 8 weeks of physical therapy.\nSincerely";
+  const out = programmaticChecks(base("Maria Lopez", "Knee pain.", letter));
+  const uncited = out.issues.filter((i) => i.type === "UNCITED_CLAIM");
+  assert.deepEqual(uncited.map((i) => i.line), ["Patient failed 8 weeks of physical therapy."]);
+});

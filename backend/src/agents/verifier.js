@@ -73,9 +73,11 @@ export function programmaticChecks({ packet, documents, results, coding, patient
   const body = letter.split("\n");
   const start = body.findIndex((l) => l.startsWith("## "));
   const end = body.findIndex((l) => l.startsWith("## Request"));
+  // An edited letter may have lost its section headings: then scan every line except header fields.
+  const headerField = (l) => start === -1 && /^\*\*[^*]+:\*\*/.test(l);
   let uncited = 0;
-  body.slice(start, end === -1 ? undefined : end).forEach((line) => {
-    if (line.startsWith("#") || !line.trim()) return;
+  body.slice(Math.max(start, 0), end === -1 ? undefined : end).forEach((line) => {
+    if (line.startsWith("#") || !line.trim() || headerField(line)) return;
     if (CLINICAL_CLAIM.test(line) && !/\[\d+\]/.test(line)) {
       uncited++;
       issues.push({ type: "UNCITED_CLAIM", severity: "high", fixable: true, line, message: `Uncited clinical claim: "${line.slice(0, 90)}${line.length > 90 ? "…" : ""}"` });
