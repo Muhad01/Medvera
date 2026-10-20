@@ -31,7 +31,7 @@ export function runCoding({ order, patient, documents }) {
     }
     if (picked.length >= 3) break;
   }
-  // Specific codes first; drop the generic "pain" code if we have a specific one for the same site.
+  // Specific codes first, so a generic code (e.g. "pain") is only kept if there is room for it.
   picked.sort((a, b) => Number(b.specific) - Number(a.specific));
   const icd10 = picked.slice(0, 3);
 
