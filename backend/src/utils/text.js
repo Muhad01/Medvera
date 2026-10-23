@@ -101,7 +101,7 @@ export function resolveQuote(documents, docId, quote) {
   return { quote: best.s.text, start: best.s.start, end: best.s.end, docId: best.s.docId, docTitle: best.s.docTitle, fuzzy: true };
 }
 
-// Negation within three words directly before the keyword, e.g. "has not attended PT",
+// Negation up to four words before the keyword, e.g. "has not attended PT",
 // "denies bowel or bladder", "no prior x-ray". "No improvement after 6 weeks of PT" is NOT negated.
 const NEGATION_BEFORE = /\b(no|not|denies|denied|never|without|hasn't|has not|did not|didn't|negative for)\b(\s+[\w',/-]+){0,4}\s*$/i;
 
