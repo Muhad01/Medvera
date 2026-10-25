@@ -60,7 +60,7 @@ Medvera is a **dashboard web app** (not a chatbot) in which a team of AI agents 
 | Demo patients | 20 synthetic patients, 10 seeded cases covering every status |
 | AI providers | Claude, Mistral, Groq or a local Ollama model; fully offline rule engine as fallback |
 | Storage | MongoDB (Atlas or local) with GridFS for uploads; local JSON file fallback |
-| Tests | 93 automated end-to-end checks; 6-case labeled evaluation set |
+| Tests | 56 unit tests; 93 automated end-to-end checks; 6-case labeled evaluation set; CI on GitHub Actions |
 
 ---
 
@@ -361,7 +361,9 @@ The rule engine was written against these same synthetic charts, so this is not 
 **Automated tests:** `npm --prefix backend test` runs **93 end-to-end checks** on a throwaway database (your data and your MongoDB are never touched). They cover criteria matching on every patient, coding rules, coverage checks for every real insurer, seeded cases, gap closing, insurer switching, non-covered benefits, human-review safeguards, appeals, any-procedure cases, uploads, the relevance gate, evaluation, retrieval, PDF export and the audit log.
 
 ```bash
-npm --prefix backend test                 # 93 checks
+npm --prefix backend test                 # unit tests + 93 end-to-end checks
+npm --prefix backend run test:unit        # 56 unit tests (backend/test/, node:test)
+npm --prefix backend run test:e2e         # 93 end-to-end checks only
 npm --prefix backend run eval             # evaluation with the configured AI
 npm --prefix backend run eval -- --rules  # rule engine only
 ```

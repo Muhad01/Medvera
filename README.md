@@ -88,8 +88,12 @@ Small-model safeguards (`ministral-3b-2512` agreed with the expected criteria ve
 ## Test data and automated tests
 
 ```bash
-npm --prefix backend test   # 93 end-to-end checks on a throwaway database (your data is untouched)
+npm --prefix backend test          # unit tests, then the end-to-end checks
+npm --prefix backend run test:unit # 56 unit tests for the agents and text helpers (no database)
+npm --prefix backend run test:e2e  # 93 end-to-end checks on a throwaway database (your data is untouched)
 ```
+
+Unit tests live in `backend/test/` and use Node's built-in `node:test` runner. CI (`.github/workflows/ci.yml`) runs both suites in rules mode and builds the frontend on every push to `main` and on pull requests.
 
 **Patients (20)**
 
