@@ -281,3 +281,10 @@ backend/   Node.js + Express 5, MongoDB (JSON-file fallback), Server-Sent Events
 - The denial predictor is trained on synthetic history generated from known rules; its AUC shows the pipeline works, not real-world accuracy.
 - "45 → 5 minutes" uses an industry estimate for the manual baseline and an estimated review time; the measured number is the agents' processing time.
 - This is decision support for administrative staff. It does not diagnose or order care.
+
+## Contributing
+
+1. Branch from `main`.
+2. Run `npm --prefix backend test` before you push. CI runs the same checks and builds the frontend.
+3. Add a unit test in `backend/test/` for any agent logic you change. A bug fix should come with a test that fails without it.
+4. Keep the safeguards intact: quotes must resolve to verbatim chart text, and the LLM must never turn a MISSING criterion into MET on its own.
