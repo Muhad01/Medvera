@@ -96,16 +96,23 @@ export function generateHistory(n = 600, seed = 42) {
   return history;
 }
 
-function auc(scores, labels) {
+export function auc(scores, labels) {
   const pairs = scores.map((s, i) => [s, labels[i]]).sort((a, b) => a[0] - b[0]);
   let rankSum = 0;
   let pos = 0;
-  pairs.forEach(([, y], i) => {
-    if (y) {
-      rankSum += i + 1;
-      pos++;
+  // Tied scores share their average rank, so the result does not depend on row order.
+  for (let i = 0; i < pairs.length; ) {
+    let j = i;
+    while (j < pairs.length && pairs[j][0] === pairs[i][0]) j++;
+    const rank = (i + 1 + j) / 2;
+    for (let k = i; k < j; k++) {
+      if (pairs[k][1]) {
+        rankSum += rank;
+        pos++;
+      }
     }
-  });
+    i = j;
+  }
   const neg = pairs.length - pos;
   return pos && neg ? (rankSum - (pos * (pos + 1)) / 2) / (pos * neg) : 0.5;
 }

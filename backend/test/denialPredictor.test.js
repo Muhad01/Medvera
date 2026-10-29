@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FEATURES, featuresFromCase, generateHistory, trainModel, predict } from "../src/agents/denialPredictor.js";
+import { FEATURES, auc, featuresFromCase, generateHistory, trainModel, predict } from "../src/agents/denialPredictor.js";
 
 const history = generateHistory(600, 42);
 const model = trainModel(history);
@@ -62,4 +62,12 @@ test("featuresFromCase treats no required criteria as all met", () => {
   assert.equal(f.met_ratio, 1);
   assert.equal(f.verifier_pass, 0);
   assert.equal(f.evidence_docs, 0);
+});
+
+test("auc gives tied scores half credit regardless of row order", () => {
+  assert.equal(auc([0.5, 0.5], [1, 0]), 0.5);
+  assert.equal(auc([0.5, 0.5], [0, 1]), 0.5);
+  assert.equal(auc([0.1, 0.9], [0, 1]), 1);
+  assert.equal(auc([0.9, 0.1], [0, 1]), 0);
+  assert.equal(auc([0.3, 0.3], [1, 1]), 0.5);
 });
