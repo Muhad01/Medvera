@@ -89,7 +89,7 @@ Small-model safeguards (`ministral-3b-2512` agreed with the expected criteria ve
 
 ```bash
 npm --prefix backend test          # unit tests, then the end-to-end checks
-npm --prefix backend run test:unit # 56 unit tests for the agents and text helpers (no database)
+npm --prefix backend run test:unit # 57 unit tests for the agents and text helpers (no database)
 npm --prefix backend run test:e2e  # 93 end-to-end checks on a throwaway database (your data is untouched)
 ```
 
